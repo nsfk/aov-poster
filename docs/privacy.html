@@ -220,7 +220,7 @@ html:not([data-active]) [data-lang="vi"]{display:block}
 <h1>Chính sách quyền riêng tư</h1>
 <div class="meta">
   Áp dụng cho tiện ích trình duyệt <b>AOV Poster — Cá Nhân</b> (Chrome Extension, Manifest V3)<br>
-  Phiên bản chính sách: <b>2.4</b> · Ngày hiệu lực: <b>27/09/2026</b> · Áp dụng cho bản tiện ích <b>1.4.1</b><br>
+  Phiên bản chính sách: <b>2.5</b> · Ngày hiệu lực: <b>09/10/2026</b> · Áp dụng cho bản tiện ích <b>1.4.2</b><br>
   Đơn vị vận hành: nhà phát triển cá nhân, bút danh <b>NFSK</b><br>
   Liên hệ: <b><a href="mailto:filesetupqt13@gmail.com">filesetupqt13@gmail.com</a></b>
 </div>
@@ -232,7 +232,7 @@ html:not([data-active]) [data-lang="vi"]{display:block}
   và poster bạn tải lên</b>, và <b>các con số thống kê sử dụng</b> (số lượt đã dùng, số mã đã đổi,
   mốc thời gian). Việc gửi dữ liệu <b>chỉ bắt đầu sau khi bạn bấm nút “Tôi đồng ý”</b> trong màn hình
   công bố hiện ra ở lần chạy đầu tiên. Nếu bạn không đồng ý, tiện ích không gửi bất kỳ dữ liệu
-  nào và các tính năng cần máy chủ sẽ không hoạt động.
+  nào, không gọi máy chủ, và mọi tính năng của tiện ích sẽ tạm khoá.
 </div>
 
 <h2>1. Phạm vi</h2>
@@ -485,7 +485,7 @@ thúc, chúng tôi xoá toàn bộ dữ liệu máy chủ.</p>
 
 <h2>9. Quyền của bạn</h2>
 <ul>
-  <li><b>Rút lại đồng ý bất cứ lúc nào.</b> Trong tiện ích có nút tắt việc gửi dữ liệu. Sau khi tắt, tiện ích ngừng gọi máy chủ; các tính năng cần máy chủ sẽ dừng.</li>
+  <li><b>Rút lại đồng ý bất cứ lúc nào.</b> Nút tắt việc gửi dữ liệu nằm ở mục <b>“Hồ sơ” › “quyền riêng tư”</b> trong tiện ích. Sau khi tắt, tiện ích ngừng gọi máy chủ và mọi tính năng của tiện ích tạm khoá — kể cả danh sách ảnh và việc chèn ảnh vào poster. Các thẻ khác đang mở trang cũng tắt theo.</li>
   <li><b>Xem dữ liệu của mình.</b> Tiện ích hiển thị <b>đầy đủ 64 ký tự</b> của mã định danh ngay trong giao diện, kèm nút sao chép. Cùng với tên nhân vật (mục 3.2a), đó là toàn bộ thông tin định danh mà máy chủ nắm giữ về bạn.</li>
   <li><b>Yêu cầu xoá.</b> Gửi email kèm mã định danh đó tới địa chỉ liên hệ. Chúng tôi xoá bản ghi tương ứng trong vòng <b>30 ngày</b> và xác nhận lại bằng email.</li>
   <li><b>Xoá dữ liệu cục bộ.</b> Gỡ tiện ích, hoặc xoá dữ liệu trang của <code>kgvn-camp.mobagarena.com</code> trong cài đặt trình duyệt.</li>
@@ -531,7 +531,7 @@ Thời gian phản hồi thông thường: trong vòng 7 ngày làm việc.</p>
 <h1>Privacy Policy</h1>
 <div class="meta">
   Applies to the browser extension <b>AOV Poster — Cá Nhân</b> (Chrome Extension, Manifest V3)<br>
-  Policy version: <b>2.4</b> · Effective date: <b>2026-09-27</b> · Applies to extension version <b>1.4.1</b><br>
+  Policy version: <b>2.5</b> · Effective date: <b>2026-10-09</b> · Applies to extension version <b>1.4.2</b><br>
   Operator: individual developer, publishing as <b>NFSK</b><br>
   Contact: <b><a href="mailto:filesetupqt13@gmail.com">filesetupqt13@gmail.com</a></b>
 </div>
@@ -542,7 +542,7 @@ Thời gian phản hồi thông thường: trong vòng 7 ngày làm việc.</p>
   <b>your in-game character name</b>, <b>the Garena CDN addresses of the images and posters you
   upload</b>, and <b>usage counters</b> (uses consumed, gift codes redeemed, timestamps). Transmission
   <b>begins only after you press “I agree”</b> on the disclosure screen shown on first run. If
-  you decline, the extension sends nothing and the server-backed features remain disabled.
+  you decline, the extension sends nothing, does not contact the server, and all of its features stay disabled.
 </div>
 
 
@@ -798,7 +798,7 @@ ends, we delete all server-side data.</p>
 
 <h2>9. Your rights</h2>
 <ul>
-  <li><b>Withdraw consent at any time.</b> The extension has a switch that disables transmission. Once off, it stops calling the server and the server-backed features stop working.</li>
+  <li><b>Withdraw consent at any time.</b> The switch that disables transmission is under <b>“Hồ sơ” › “quyền riêng tư”</b> in the extension. Once off, the extension stops calling the server and all of its features are disabled, including the image list and inserting images into posters. Other open tabs of the site follow the change.</li>
   <li><b>See your own data.</b> The extension displays <b>all 64 characters</b> of your identifier in its interface, with a copy button. Together with your character name (§3.2a), that is all the identifying information the server holds about you.</li>
   <li><b>Request deletion.</b> Email that identifier to the contact address. We delete the corresponding record within <b>30 days</b> and confirm by email.</li>
   <li><b>Delete local data.</b> Uninstall the extension, or clear site data for <code>kgvn-camp.mobagarena.com</code> in your browser settings.</li>
