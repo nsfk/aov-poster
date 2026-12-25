@@ -220,7 +220,7 @@ html:not([data-active]) [data-lang="vi"]{display:block}
 <h1>Chính sách quyền riêng tư</h1>
 <div class="meta">
   Áp dụng cho tiện ích trình duyệt <b>AOV Poster — Cá Nhân</b> (Chrome Extension, Manifest V3)<br>
-  Phiên bản chính sách: <b>2.5</b> · Ngày hiệu lực: <b>09/10/2026</b> · Áp dụng cho bản tiện ích <b>1.4.2</b><br>
+  Phiên bản chính sách: <b>2.6</b> · Ngày hiệu lực: <b>25/12/2026</b> · Áp dụng cho bản tiện ích <b>1.4.2</b><br>
   Đơn vị vận hành: nhà phát triển cá nhân, bút danh <b>NFSK</b><br>
   Liên hệ: <b><a href="mailto:filesetupqt13@gmail.com">filesetupqt13@gmail.com</a></b>
 </div>
@@ -229,7 +229,8 @@ html:not([data-active]) [data-lang="vi"]{display:block}
   <b>Công bố nổi bật (Prominent Disclosure).</b> Tiện ích này có gửi dữ liệu tới máy chủ do
   chúng tôi vận hành. Dữ liệu đó gồm <b>một mã định danh giả danh</b> (chuỗi băm SHA-256 tạo
   trên máy bạn), <b>tên nhân vật hiển thị trong game</b>, <b>địa chỉ trên CDN của Garena của ảnh
-  và poster bạn tải lên</b>, và <b>các con số thống kê sử dụng</b> (số lượt đã dùng, số mã đã đổi,
+  và poster bạn tải lên</b>, <b>tên thư mục tải lên của bạn trên Garena</b> (tiện ích đặt vào đó một tệp trống
+  1×1 điểm ảnh để xác minh mã định danh là của bạn — mục 3.2c), và <b>các con số thống kê sử dụng</b> (số lượt đã dùng, số mã đã đổi,
   mốc thời gian). Việc gửi dữ liệu <b>chỉ bắt đầu sau khi bạn bấm nút “Tôi đồng ý”</b> trong màn hình
   công bố hiện ra ở lần chạy đầu tiên. Nếu bạn không đồng ý, tiện ích không gửi bất kỳ dữ liệu
   nào, không gọi máy chủ, và mọi tính năng của tiện ích sẽ tạm khoá.
@@ -264,6 +265,7 @@ những dịch vụ đó, chính sách riêng của họ được áp dụng.</p
   <tr><td data-label="Dữ liệu">Bản đồ “ảnh nào thuộc poster nào”</td><td data-label="Nơi lưu"><code>localStorage</code> của trang</td><td data-label="Mục đích">Khôi phục đúng ảnh khi bạn mở lại một poster</td></tr>
   <tr><td data-label="Dữ liệu">Bộ đếm hạn mức và bản sao dự phòng của bộ đếm</td><td data-label="Nơi lưu"><code>chrome.storage.local</code></td><td data-label="Mục đích">Hiển thị số lượt còn lại ngay cả khi mất mạng tạm thời</td></tr>
   <tr><td data-label="Dữ liệu">Bản đệm cấu hình vận hành nhận từ máy chủ (số lượt, trạng thái, thông báo)</td><td data-label="Nơi lưu"><code>chrome.storage.local</code></td><td data-label="Mục đích">Tiện ích vẫn hiển thị đúng trạng thái khi máy chủ tạm không phản hồi</td></tr>
+  <tr><td data-label="Dữ liệu">Dấu xác nhận thư mục tải lên (mục 3.2c)</td><td data-label="Nơi lưu"><code>localStorage</code> của trang</td><td data-label="Mục đích">Không phải xác minh lại ở mỗi lần tải ảnh</td></tr>
   <tr><td data-label="Dữ liệu">Lựa chọn đồng ý / từ chối của bạn</td><td data-label="Nơi lưu"><code>chrome.storage.local</code></td><td data-label="Mục đích">Ghi nhớ để không hỏi lại mỗi lần mở trang</td></tr>
 </table>
 </div>
@@ -285,6 +287,7 @@ những dịch vụ đó, chính sách riêng của họ được áp dụng.</p
   <tr><td data-label="Trường"><b>Tên nhân vật trong trò chơi</b></td><td data-label="Nội dung cụ thể">Tên hiển thị công khai của nhân vật, kèm thời điểm ghi nhận (vì bạn đổi tên được bất cứ lúc nào). Đây <b>không</b> phải tên tài khoản đăng nhập.</td><td data-label="Vì sao cần">Để đối chiếu khi bạn khiếu nại: bạn nhớ tên nhân vật của mình, còn chuỗi băm 64 ký tự thì không ai nhớ</td></tr>
   <tr><td data-label="Trường"><b>Đường dẫn ảnh bạn tải lên</b></td><td data-label="Nội dung cụ thể">Địa chỉ ảnh trên CDN của Garena, <b>đã cắt bỏ phần truy vấn</b> nên không mang chữ ký truy cập. <b>Nội dung ảnh và tên tệp gốc trên máy bạn không được gửi.</b></td><td data-label="Vì sao cần">Ghi sổ số ảnh để áp hạn mức, và để xem xét tuân thủ quy định nội dung khi cần</td></tr>
   <tr><td data-label="Trường"><b>Đường dẫn poster bạn tạo</b></td><td data-label="Nội dung cụ thể">Địa chỉ ảnh poster trên CDN của Garena, cũng đã cắt bỏ phần truy vấn</td><td data-label="Vì sao cần">Cần chính tấm poster chứ không chỉ từng ảnh rời: nhiều ảnh riêng lẻ đều hợp lệ vẫn có thể ghép thành một poster vi phạm</td></tr>
+  <tr><td data-label="Trường"><b>Tên thư mục tải lên của bạn trên Garena</b></td><td data-label="Nội dung cụ thể">Chuỗi 32 ký tự hệ 16 do Garena cấp cho lần đăng nhập của bạn. Nó vốn đã nằm trong đường dẫn công khai của mọi ảnh bạn tải lên. Thông tin xác thực tải lên <b>không được gửi</b> cho chúng tôi.</td><td data-label="Vì sao cần">Để người khác không dùng được mã định danh của bạn — xem mục 3.2c</td></tr>
 </table>
 </div>
 <div class="box ok">
@@ -327,6 +330,9 @@ ghi lại là <b>địa chỉ</b> của nó, đã cắt bỏ phần truy vấn.<
       để xử lý khi có báo cáo vi phạm. Chúng tôi <b>không</b> công bố chi tiết cách làm việc
       này — công bố ra thì nó mất tác dụng ngay với đúng những người nó sinh ra để ngăn.</li>
   <li>Vì địa chỉ đã <b>cắt phần truy vấn</b>, nó không mang chữ ký truy cập của bạn.</li>
+  <li><b>Thông tin ẩn trong ảnh được bỏ đi trước khi tải lên.</b> Ảnh chụp bằng điện thoại thường
+      mang theo vị trí GPS, thời điểm chụp và tên thiết bị. Với ảnh JPEG và PNG, tiện ích gỡ các
+      thông tin này ngay trên máy bạn; phần hình ảnh giữ nguyên, không bị nén lại.</li>
 </ul>
 <div class="box warn">
   <b>Hệ quả bạn nên biết:</b> một ảnh vi phạm có thể dẫn tới việc tài khoản bị đưa vào diện
@@ -334,6 +340,21 @@ ghi lại là <b>địa chỉ</b> của nó, đã cắt bỏ phần truy vấn.<
   <b>tiện ích này</b> — chúng tôi không có và không thể có bất kỳ tác động nào tới tài khoản
   trò chơi của bạn.
 </div>
+
+<h3>3.2c. Xác minh mã định danh là của bạn</h3>
+<p>Mã định danh được tính trên máy người dùng, nên một người có chủ đích có thể gửi lên mã của
+<b>người khác</b> — để tiêu lượt của họ, hoặc để đổ một vi phạm cho họ. Để ngăn điều đó, trước lượt
+tải đầu tiên tiện ích làm một bước xác minh:</p>
+<ul>
+  <li>Tiện ích đặt <b>một tệp PNG 1×1 điểm ảnh</b> vào chính thư mục tải lên của bạn trên Garena, với
+      tên do máy chủ của chúng tôi chỉ định. Tệp này trống, không chứa thông tin nào về bạn.</li>
+  <li>Máy chủ của chúng tôi kiểm tra tệp đó có tồn tại hay không, rồi ghi nhận thư mục này đi với mã
+      định danh của bạn và cấp một dấu xác nhận có hạn 30 ngày, lưu trên máy bạn.</li>
+  <li>Bước này lặp lại khi dấu xác nhận hết hạn hoặc bị xoá. Mỗi lần mở trang, tiện ích đặt tối đa 3 tệp
+      như vậy. Tệp nằm trên hạ tầng của Garena nên chúng tôi không xoá được.</li>
+</ul>
+<p>Nếu tài khoản của bạn bị báo là “thuộc về lần đăng nhập khác”, hãy liên hệ chúng tôi: quản trị viên
+gỡ được phần ghi nhận này.</p>
 
 <h3>3.3. Vì sao mã định danh phải nằm ở máy chủ</h3>
 <p>Đây là câu hỏi hợp lý và chúng tôi nói thẳng: nếu hạn mức chỉ nằm trong bộ nhớ của trình
@@ -473,6 +494,7 @@ không nắm ảnh, không nắm tên tài khoản và không nắm mã nhân v�
   <tr><td data-label="Dữ liệu">Chuỗi ngày điểm danh</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Tự động xoá sau <b>90 ngày</b></td></tr>
   <tr><td data-label="Dữ liệu">Nhật ký vận hành (mục 3.2)</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Tự động xoá sau <b>90 ngày</b></td></tr>
   <tr><td data-label="Dữ liệu">Tên nhân vật; địa chỉ ảnh và poster đã ghi sổ (mục 3.2a, 3.2b)</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Tự động xoá sau <b>180 ngày</b> kể từ lần cuối được ghi nhận</td></tr>
+  <tr><td data-label="Dữ liệu">Ghi nhận “thư mục tải lên này đi với mã định danh này” (mục 3.2c)</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Tự động xoá sau <b>180 ngày</b> kể từ lần cuối được ghi nhận; với mã định danh đang bị hạn chế hoặc từ chối phục vụ thì giữ đến khi được gỡ khỏi danh sách</td></tr>
   <tr><td data-label="Dữ liệu">Hồ sơ rà soát của ảnh không phát hiện vi phạm (địa chỉ ảnh, kết quả rà soát)</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Tự động xoá sau <b>180 ngày</b> kể từ lần rà soát cuối</td></tr>
   <tr><td data-label="Dữ liệu">Hồ sơ vi phạm (ảnh bị đánh dấu vi phạm, số lần vi phạm) và danh sách hạn chế</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Giữ trong thời gian chương trình thử nghiệm còn chạy, hoặc đến khi khiếu nại được giải quyết</td></tr>
   <tr><td data-label="Dữ liệu">Bảng đối chiếu mã định danh cũ → mới (khi chúng tôi đổi khoá băm phía máy chủ)</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Giữ trong thời gian chương trình thử nghiệm còn chạy, để khiếu nại mang mã cũ vẫn tra được</td></tr>
@@ -531,7 +553,7 @@ Thời gian phản hồi thông thường: trong vòng 7 ngày làm việc.</p>
 <h1>Privacy Policy</h1>
 <div class="meta">
   Applies to the browser extension <b>AOV Poster — Cá Nhân</b> (Chrome Extension, Manifest V3)<br>
-  Policy version: <b>2.5</b> · Effective date: <b>2026-10-09</b> · Applies to extension version <b>1.4.2</b><br>
+  Policy version: <b>2.6</b> · Effective date: <b>2026-12-25</b> · Applies to extension version <b>1.4.2</b><br>
   Operator: individual developer, publishing as <b>NFSK</b><br>
   Contact: <b><a href="mailto:filesetupqt13@gmail.com">filesetupqt13@gmail.com</a></b>
 </div>
@@ -540,7 +562,8 @@ Thời gian phản hồi thông thường: trong vòng 7 ngày làm việc.</p>
   <b>Prominent Disclosure.</b> This extension transmits data to a server we operate. That data
   consists of <b>a pseudonymous identifier</b> (a SHA-256 hash computed on your own device),
   <b>your in-game character name</b>, <b>the Garena CDN addresses of the images and posters you
-  upload</b>, and <b>usage counters</b> (uses consumed, gift codes redeemed, timestamps). Transmission
+  upload</b>, <b>the name of your upload folder at Garena</b> (the extension places an empty 1×1-pixel file
+  there to check that the identifier is yours — section 3.2c), and <b>usage counters</b> (uses consumed, gift codes redeemed, timestamps). Transmission
   <b>begins only after you press “I agree”</b> on the disclosure screen shown on first run. If
   you decline, the extension sends nothing, does not contact the server, and all of its features stay disabled.
 </div>
@@ -576,6 +599,7 @@ by their own policies.</p>
   <tr><td data-label="Data">Mapping of which image belongs to which poster</td><td data-label="Stored in">Page <code>localStorage</code></td><td data-label="Purpose">Restore the right images when you reopen a poster</td></tr>
   <tr><td data-label="Data">Quota counter and its backup copy</td><td data-label="Stored in"><code>chrome.storage.local</code></td><td data-label="Purpose">Show your remaining uses even during a brief network outage</td></tr>
   <tr><td data-label="Data">Cached operational configuration from the server (limits, status, notice)</td><td data-label="Stored in"><code>chrome.storage.local</code></td><td data-label="Purpose">Display the correct state when the server is briefly unreachable</td></tr>
+  <tr><td data-label="Data">Confirmation for your upload folder (§3.2c)</td><td data-label="Stored in">Page <code>localStorage</code></td><td data-label="Purpose">So the check is not repeated for every upload</td></tr>
   <tr><td data-label="Data">Your consent decision</td><td data-label="Stored in"><code>chrome.storage.local</code></td><td data-label="Purpose">Remember it so you are not asked on every page load</td></tr>
 </table>
 </div>
@@ -597,6 +621,7 @@ your Google account or to other devices.</p>
   <tr><td data-label="Field"><b>In-game character name</b></td><td data-label="Exact content">Your character's public display name, with the time it was recorded (you can rename at any time). This is <b>not</b> your login account name.</td><td data-label="Why it is needed">So we can cross-reference your complaints: you remember your character name; nobody remembers a 64-character hash</td></tr>
   <tr><td data-label="Field"><b>URL of the image you uploaded</b></td><td data-label="Exact content">The image's address on Garena's CDN, <b>with the query string stripped</b>, so it carries no access signature. <b>The image content and its original filename on your machine are not sent.</b></td><td data-label="Why it is needed">Counting images for quota enforcement, and content-policy review where needed</td></tr>
   <tr><td data-label="Field"><b>URL of the poster you created</b></td><td data-label="Exact content">The poster image's address on Garena's CDN, query string likewise stripped</td><td data-label="Why it is needed">The finished poster matters, not just the individual images: several individually acceptable images can still be composed into a violating poster</td></tr>
+  <tr><td data-label="Field"><b>Name of your upload folder at Garena</b></td><td data-label="Exact content">A 32-character hexadecimal string Garena assigns to your login. It is already part of the public address of every image you upload. Your upload credential is <b>not sent</b> to us.</td><td data-label="Why it is needed">So that nobody else can use your identifier — see section 3.2c</td></tr>
 </table>
 </div>
 <div class="box ok">
@@ -641,12 +666,31 @@ the query string stripped.</p>
       defeat it against exactly the people it exists to stop.</li>
   <li>Because the address has its <b>query string stripped</b>, it carries none of your access
       signature.</li>
+  <li><b>Hidden information is removed from the image before it is uploaded.</b> Photos taken with a
+      phone usually carry the GPS position, the time and the name of the device. For JPEG and PNG
+      files the extension takes these out on your machine; the picture itself is left as it is and is
+      not re-compressed.</li>
 </ul>
 <div class="box warn">
   <b>A consequence you should know:</b> a violating image can place an account under
   <b>restriction</b>, and on repetition lead to <b>service being refused</b>. This affects
   <b>this extension only</b> — we have, and can have, no effect whatsoever on your game account.
 </div>
+
+<h3>3.2c. Checking that the identifier is yours</h3>
+<p>The identifier is computed on the user's machine, so somebody determined could send the identifier
+of <b>another person</b> — to spend their uses, or to have a violation recorded against them. To
+prevent that, the extension runs one check before the first upload:</p>
+<ul>
+  <li>It places <b>a PNG file of 1×1 pixel</b> in your own upload folder at Garena, under a name chosen
+      by our server. The file is empty and holds no information about you.</li>
+  <li>Our server looks whether that file exists, records that this folder goes with your identifier, and
+      issues a confirmation valid for 30 days, which is kept on your machine.</li>
+  <li>The check is repeated when the confirmation expires or is cleared. The extension places at most 3
+      such files each time the page is opened. They are on Garena's storage, so we cannot delete them.</li>
+</ul>
+<p>If you are told that your account “belongs to another login”, contact us: an administrator can remove
+this record.</p>
 
 <h3>3.3. Why the identifier has to live on the server</h3>
 <p>This is a fair question and we will answer it plainly. If the quota lived only in browser
@@ -786,6 +830,7 @@ have — we hold no images, no account names and no raw character IDs.</p>
   <tr><td data-label="Data">Daily check-in streak</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Automatically deleted after <b>90 days</b></td></tr>
   <tr><td data-label="Data">Operational logs (§3.2)</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Automatically deleted after <b>90 days</b></td></tr>
   <tr><td data-label="Data">Character names; recorded image and poster addresses (§3.2a, §3.2b)</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Automatically deleted <b>180 days</b> after they were last seen</td></tr>
+  <tr><td data-label="Data">The record “this upload folder goes with this identifier” (§3.2c)</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Automatically deleted <b>180 days</b> after it was last seen; for an identifier under restriction or refusal it is kept until that identifier is taken off the list</td></tr>
   <tr><td data-label="Data">Review records of images with no violation found (image address, review result)</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Automatically deleted <b>180 days</b> after the last review</td></tr>
   <tr><td data-label="Data">Violation records (images flagged as violating, violation counts) and restriction lists</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Kept for the duration of the trial programme, or until an appeal is resolved</td></tr>
   <tr><td data-label="Data">Old → new identifier mapping (when we rotate the server-side hashing key)</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Kept for the duration of the trial programme, so appeals quoting an old identifier can still be looked up</td></tr>
