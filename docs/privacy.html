@@ -220,7 +220,7 @@ html:not([data-active]) [data-lang="vi"]{display:block}
 <h1>Chính sách quyền riêng tư</h1>
 <div class="meta">
   Áp dụng cho tiện ích trình duyệt <b>AOV Poster</b> (Chrome Extension, Manifest V3), trước bản 1.4.2 mang tên “AOV Poster — Cá Nhân”<br>
-  Phiên bản chính sách: <b>2.7</b> · Ngày hiệu lực: <b>26/12/2026</b> · Áp dụng cho bản tiện ích <b>1.4.2</b><br>
+  Phiên bản chính sách: <b>2.8</b> · Ngày hiệu lực: <b>27/12/2026</b> · Áp dụng cho bản tiện ích <b>1.4.2</b><br>
   Đơn vị vận hành: nhà phát triển cá nhân, bút danh <b>NFSK</b><br>
   Liên hệ: <b><a href="mailto:filesetupqt13@gmail.com">filesetupqt13@gmail.com</a></b>
 </div>
@@ -331,7 +331,10 @@ ghi lại là <b>địa chỉ</b> của nó, đã cắt bỏ phần truy vấn.<
       này — công bố ra thì nó mất tác dụng ngay với đúng những người nó sinh ra để ngăn.</li>
   <li>Kết luận của người duyệt về một ảnh (hợp lệ hay vi phạm) <b>có thể được dùng để hiệu chỉnh bộ
       lọc</b>. Khi đó ảnh được đọc từ kho của Garena vào bộ nhớ, tính ra các con số rồi bỏ đi: không
-      bản sao nào được giữ lại, và từ các con số ấy không dựng lại được ảnh.</li>
+      bản sao nào của ảnh được giữ lại. Các con số ấy, không dựng lại được ảnh gốc, được giữ cùng kết
+      luận của người duyệt và một ký hiệu nhóm thay cho mã định danh của bạn: trên máy của nhà phát
+      triển và, ở <b>dạng đã khoá</b>, trong kho riêng tư của chúng tôi trên GitHub, nơi bộ lọc được
+      dạy. Chúng được xoá chậm nhất sau <b>12 tháng</b>.</li>
   <li>Vì địa chỉ đã <b>cắt phần truy vấn</b>, nó không mang chữ ký truy cập của bạn.</li>
   <li><b>Thông tin ẩn trong ảnh được bỏ đi trước khi tải lên.</b> Ảnh chụp bằng điện thoại thường
       mang theo vị trí GPS, thời điểm chụp và tên thiết bị. Với ảnh JPEG và PNG, tiện ích gỡ các
@@ -467,6 +470,7 @@ từ xa, mạng quảng cáo hay pixel theo dõi nào.</p>
   <tr><th>Bên</th><th>Vai trò</th><th>Nhận gì</th></tr>
   <tr><td data-label="Bên">Cloudflare, Inc.</td><td data-label="Vai trò">Nhà cung cấp hạ tầng máy chủ (Workers, D1, KV). Xử lý dữ liệu theo chỉ dẫn của chúng tôi.</td><td data-label="Nhận gì">Các trường ở mục 3.2</td></tr>
   <tr><td data-label="Bên">Nhà cung cấp dịch vụ rà soát nội dung tự động</td><td data-label="Vai trò">Chấm điểm nội dung ảnh để phát hiện vi phạm — chỉ khi chức năng rà soát được bật. Xử lý dữ liệu theo chỉ dẫn của chúng tôi.</td><td data-label="Nhận gì">Nội dung của ảnh đang được rà soát — <b>không</b> kèm mã định danh, tên nhân vật hay bất kỳ trường nào khác ở mục 3.2</td></tr>
+  <tr><td data-label="Bên">GitHub, Inc. (Microsoft)</td><td data-label="Vai trò">Lưu kho riêng tư và chạy việc dạy bộ lọc (mục 3.2b). Xử lý dữ liệu theo chỉ dẫn của chúng tôi.</td><td data-label="Nhận gì">Các con số tính từ ảnh đã duyệt, kết luận của người duyệt và ký hiệu nhóm, được khoá trước khi gửi đi và chỉ mở trong bộ nhớ khi bộ lọc đang được dạy — <b>không</b> kèm ảnh, địa chỉ ảnh, mã định danh hay tên nhân vật</td></tr>
   <tr><td data-label="Bên">Garena / Tencent Cloud</td><td data-label="Vai trò">Chủ sở hữu trang web và hạ tầng lưu ảnh. Quan hệ giữa bạn và họ là trực tiếp, không qua chúng tôi.</td><td data-label="Nhận gì">Ảnh bạn tải lên và thông tin phiên của chính trang họ — chúng tôi không tham gia và không nhận bản sao</td></tr>
   <tr><td data-label="Bên">Cloudinary (<code>res.cloudinary.com</code>)</td><td data-label="Vai trò">Mạng phân phối nội dung, chỉ dùng để tải <b>các biểu tượng giao diện tĩnh</b> của tiện ích (nút Tải lên, Thay ảnh, Xoá…).</td><td data-label="Nhận gì">Như mọi lần tải ảnh trên web: địa chỉ IP và thông tin trình duyệt của bạn. <b>Không</b> mã định danh, <b>không</b> dữ liệu sử dụng, <b>không</b> cookie do chúng tôi đặt</td></tr>
 </table>
@@ -500,19 +504,20 @@ không nắm ảnh, không nắm tên tài khoản và không nắm mã nhân v�
   <tr><td data-label="Dữ liệu">Ghi nhận “thư mục tải lên này đi với mã định danh này” (mục 3.2c)</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Tự động xoá sau <b>180 ngày</b> kể từ lần cuối được ghi nhận; với mã định danh đang bị hạn chế hoặc từ chối phục vụ thì giữ đến khi được gỡ khỏi danh sách</td></tr>
   <tr><td data-label="Dữ liệu">Hồ sơ rà soát của ảnh không phát hiện vi phạm (địa chỉ ảnh, kết quả rà soát)</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Tự động xoá sau <b>180 ngày</b> kể từ lần rà soát cuối</td></tr>
   <tr><td data-label="Dữ liệu">Hồ sơ vi phạm (ảnh bị đánh dấu vi phạm, số lần vi phạm) và danh sách hạn chế</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Giữ trong thời gian chương trình thử nghiệm còn chạy, hoặc đến khi khiếu nại được giải quyết</td></tr>
+  <tr><td data-label="Dữ liệu">Các con số tính từ ảnh đã duyệt, dùng để dạy bộ lọc (mục 3.2b)</td><td data-label="Nơi lưu">Máy của nhà phát triển; kho riêng tư trên GitHub, ở dạng đã khoá</td><td data-label="Thời hạn">Xoá chậm nhất <b>12 tháng</b> sau khi ảnh được duyệt</td></tr>
   <tr><td data-label="Dữ liệu">Bảng đối chiếu mã định danh cũ → mới (khi chúng tôi đổi khoá băm phía máy chủ)</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Giữ trong thời gian chương trình thử nghiệm còn chạy, để khiếu nại mang mã cũ vẫn tra được</td></tr>
   <tr><td data-label="Dữ liệu">Trạng thái mã quà (kể cả mã định danh đã dùng mã)</td><td data-label="Nơi lưu">Cloudflare D1</td><td data-label="Thời hạn">Đến khi lô mã bị xoá thủ công</td></tr>
 </table>
 </div>
-<p>Các thời hạn tự động ở trên do một lượt dọn dẹp chạy mỗi ngày lúc 05:00 (giờ Việt Nam) thực
-hiện, nên một bản ghi có thể còn thêm tối đa một ngày sau mốc. Khi chương trình thử nghiệm kết
-thúc, chúng tôi xoá toàn bộ dữ liệu máy chủ.</p>
+<p>Các thời hạn tự động của Cloudflare D1 do một lượt dọn dẹp chạy mỗi ngày lúc 05:00 (giờ Việt Nam)
+thực hiện, nên một bản ghi có thể còn thêm tối đa một ngày sau mốc. Khi chương trình thử nghiệm kết
+thúc, chúng tôi xoá toàn bộ dữ liệu máy chủ và các con số dùng để dạy bộ lọc.</p>
 
 <h2>9. Quyền của bạn</h2>
 <ul>
   <li><b>Rút lại đồng ý bất cứ lúc nào.</b> Nút tắt việc gửi dữ liệu nằm ở mục <b>“Hồ sơ” › “quyền riêng tư”</b> trong tiện ích. Sau khi tắt, tiện ích ngừng gọi máy chủ và mọi tính năng của tiện ích tạm khoá — kể cả danh sách ảnh và việc chèn ảnh vào poster. Các thẻ khác đang mở trang cũng tắt theo.</li>
   <li><b>Xem dữ liệu của mình.</b> Tiện ích hiển thị <b>đầy đủ 64 ký tự</b> của mã định danh ngay trong giao diện, kèm nút sao chép. Cùng với tên nhân vật (mục 3.2a), đó là toàn bộ thông tin định danh mà máy chủ nắm giữ về bạn.</li>
-  <li><b>Yêu cầu xoá.</b> Gửi email kèm mã định danh đó tới địa chỉ liên hệ. Chúng tôi xoá bản ghi tương ứng trong vòng <b>30 ngày</b> và xác nhận lại bằng email.</li>
+  <li><b>Yêu cầu xoá.</b> Gửi email kèm mã định danh đó tới địa chỉ liên hệ. Chúng tôi xoá bản ghi tương ứng, kể cả các con số ở mục 3.2b, trong vòng <b>30 ngày</b> và xác nhận lại bằng email.</li>
   <li><b>Xoá dữ liệu cục bộ.</b> Gỡ tiện ích, hoặc xoá dữ liệu trang của <code>kgvn-camp.mobagarena.com</code> trong cài đặt trình duyệt.</li>
   <li><b>Khiếu nại.</b> Xem trang <a href="./support.html">Hỗ trợ &amp; Khiếu nại</a>.</li>
 </ul>
@@ -556,7 +561,7 @@ Thời gian phản hồi thông thường: trong vòng 7 ngày làm việc.</p>
 <h1>Privacy Policy</h1>
 <div class="meta">
   Applies to the browser extension <b>AOV Poster</b> (Chrome Extension, Manifest V3), named “AOV Poster — Cá Nhân” before version 1.4.2<br>
-  Policy version: <b>2.7</b> · Effective date: <b>2026-12-26</b> · Applies to extension version <b>1.4.2</b><br>
+  Policy version: <b>2.8</b> · Effective date: <b>2026-12-27</b> · Applies to extension version <b>1.4.2</b><br>
   Operator: individual developer, publishing as <b>NFSK</b><br>
   Contact: <b><a href="mailto:filesetupqt13@gmail.com">filesetupqt13@gmail.com</a></b>
 </div>
@@ -669,7 +674,10 @@ the query string stripped.</p>
       defeat it against exactly the people it exists to stop.</li>
   <li>What a reviewer decided about an image (fine or violating) <b>may be used to adjust the
       filter</b>. The image is then read from Garena's storage into memory, turned into numbers and
-      dropped: no copy is kept, and the image cannot be rebuilt from those numbers.</li>
+      dropped: no copy of the image is kept. Those numbers, from which the original image cannot be
+      rebuilt, are kept together with the reviewer's decision and a group sign in place of your
+      identifier: on the developer's computer and, <b>in sealed form</b>, in our private repository on
+      GitHub, where the filter is taught. They are deleted after <b>12 months</b> at the latest.</li>
   <li>Because the address has its <b>query string stripped</b>, it carries none of your access
       signature.</li>
   <li><b>Hidden information is removed from the image before it is uploaded.</b> Photos taken with a
@@ -806,6 +814,7 @@ No analytics SDK, crash reporter, ad network or tracking pixel is integrated.</p
   <tr><th>Party</th><th>Role</th><th>What they receive</th></tr>
   <tr><td data-label="Party">Cloudflare, Inc.</td><td data-label="Role">Server infrastructure provider (Workers, D1, KV). Processes data solely on our instructions.</td><td data-label="What they receive">The fields listed in §3.2</td></tr>
   <tr><td data-label="Party">Automated content-review providers</td><td data-label="Role">Score image content to detect violations — only when content review is enabled. Process data solely on our instructions.</td><td data-label="What they receive">The content of the image under review — <b>without</b> your identifier, character name or any other field from §3.2</td></tr>
+  <tr><td data-label="Party">GitHub, Inc. (Microsoft)</td><td data-label="Role">Hosts the private repository and runs the teaching of the filter (§3.2b). Processes data solely on our instructions.</td><td data-label="What they receive">The numbers calculated from reviewed images, the reviewer's decision and the group sign, sealed before they are sent and opened only in memory while the filter is being taught — <b>without</b> the image, its address, your identifier or your character name</td></tr>
   <tr><td data-label="Party">Garena / Tencent Cloud</td><td data-label="Role">Owner of the website and the image storage. Your relationship with them is direct and does not involve us.</td><td data-label="What they receive">The images you upload and their own site's session information — we take no part in this and receive no copy</td></tr>
   <tr><td data-label="Party">Cloudinary (<code>res.cloudinary.com</code>)</td><td data-label="Role">Content delivery network, used solely to serve the extension's <b>static interface icons</b> (Upload, Replace, Delete…).</td><td data-label="What they receive">As with any image load on the web: your IP address and browser headers. <b>No</b> identifier, <b>no</b> usage data, <b>no</b> cookie set by us</td></tr>
 </table>
@@ -839,19 +848,20 @@ have — we hold no images, no account names and no raw character IDs.</p>
   <tr><td data-label="Data">The record “this upload folder goes with this identifier” (§3.2c)</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Automatically deleted <b>180 days</b> after it was last seen; for an identifier under restriction or refusal it is kept until that identifier is taken off the list</td></tr>
   <tr><td data-label="Data">Review records of images with no violation found (image address, review result)</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Automatically deleted <b>180 days</b> after the last review</td></tr>
   <tr><td data-label="Data">Violation records (images flagged as violating, violation counts) and restriction lists</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Kept for the duration of the trial programme, or until an appeal is resolved</td></tr>
+  <tr><td data-label="Data">The numbers calculated from reviewed images, used to teach the filter (§3.2b)</td><td data-label="Stored in">The developer's computer; our private repository on GitHub, in sealed form</td><td data-label="Retention">Deleted at the latest <b>12 months</b> after the image was reviewed</td></tr>
   <tr><td data-label="Data">Old → new identifier mapping (when we rotate the server-side hashing key)</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Kept for the duration of the trial programme, so appeals quoting an old identifier can still be looked up</td></tr>
   <tr><td data-label="Data">Gift code state (including the identifier that redeemed it)</td><td data-label="Stored in">Cloudflare D1</td><td data-label="Retention">Until the batch is manually deleted</td></tr>
 </table>
 </div>
-<p>The automatic periods above are enforced by a clean-up pass that runs daily at 05:00 (Vietnam
-time), so a record may persist for up to one extra day past its deadline. When the trial programme
-ends, we delete all server-side data.</p>
+<p>The automatic periods for Cloudflare D1 are enforced by a clean-up pass that runs daily at 05:00
+(Vietnam time), so a record may persist for up to one extra day past its deadline. When the trial
+programme ends, we delete all server-side data and the numbers used to teach the filter.</p>
 
 <h2>9. Your rights</h2>
 <ul>
   <li><b>Withdraw consent at any time.</b> The switch that disables transmission is under <b>“Hồ sơ” › “quyền riêng tư”</b> in the extension. Once off, the extension stops calling the server and all of its features are disabled, including the image list and inserting images into posters. Other open tabs of the site follow the change.</li>
   <li><b>See your own data.</b> The extension displays <b>all 64 characters</b> of your identifier in its interface, with a copy button. Together with your character name (§3.2a), that is all the identifying information the server holds about you.</li>
-  <li><b>Request deletion.</b> Email that identifier to the contact address. We delete the corresponding record within <b>30 days</b> and confirm by email.</li>
+  <li><b>Request deletion.</b> Email that identifier to the contact address. We delete the corresponding record, including the numbers described in §3.2b, within <b>30 days</b> and confirm by email.</li>
   <li><b>Delete local data.</b> Uninstall the extension, or clear site data for <code>kgvn-camp.mobagarena.com</code> in your browser settings.</li>
   <li><b>Complain.</b> See the <a href="./support.html">Support &amp; Appeals</a> page.</li>
 </ul>
